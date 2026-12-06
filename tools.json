@@ -3226,6 +3226,7 @@
           "enum": [
             "bank_transfer",
             "card",
+            "paypal",
             "cash",
             "cheque",
             "other"
