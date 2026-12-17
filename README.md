@@ -2,7 +2,7 @@
 
 [![Groundbase MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.groundbasecrm.mcp/groundbase/badges/score.svg)](https://glama.ai/mcp/connectors/com.groundbasecrm.mcp/groundbase)
 
-Connect Claude, Cursor, or any MCP client to [Groundbase](https://groundbasecrm.com), a $19/month CRM for solo operators.
+Connect Claude, Cursor, or any MCP client to [Groundbase](https://groundbasecrm.com), a CRM for solo operators and small teams, from $19 a month.
 
 This is a **remote** MCP server. Most clients point at a URL and authenticate, with nothing to install or run. For a client that can only start a local process, this repo also holds a small local bridge to the same server: see [Run it locally](#run-it-locally-stdio).
 
@@ -35,7 +35,7 @@ Health check: [`https://mcp.groundbasecrm.com/health`](https://mcp.groundbasecrm
 
 ## Requirements
 
-An active Groundbase account. $19/month flat (or $199/year), 14-day free trial with no card needed. SMS and voice require you to connect your own Twilio account, and email requires your own Resend account, so those costs are billed to you directly by those providers with no markup from us.
+An active Groundbase account. $19/month (or $199/year) for one person, $39/month (or $349/year) for a team of up to 5, 14-day free trial with no card needed. On a team, each person connects their own AI. SMS and voice require you to connect your own Twilio account, and email requires your own Resend account, so those costs are billed to you directly by those providers with no markup from us.
 
 ## Setup
 
