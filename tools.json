@@ -1674,7 +1674,7 @@
   {
     "name": "calls_list",
     "title": "List calls",
-    "description": "List call history (direction, duration, voicemail transcripts), or pass `id` to fetch one call with its recording details.",
+    "description": "List call history (direction, duration, voicemail transcripts), or pass `id` to fetch one call. Read-only: it places no call and records nothing. A call has a recording only when the user switched call recording on in the app (off by default; telling the other person is the user's job).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2534,7 +2534,7 @@
   {
     "name": "voicemail_drops_manage",
     "title": "Manage voicemail drops",
-    "description": "Voicemail drops. create (name; the user records the audio by phone in the app), update (rename), delete (confirm first). On admin accounts only, `script` makes the audio in Emma's voice, billed per character: confirm the script.",
+    "description": "Voicemail drops. create (name; the user then records the audio in their own voice by phone, or uploads a file, in the app), update (rename), delete (confirm first). This tool makes no audio and places no call.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2549,10 +2549,6 @@
         "name": {
           "type": "string",
           "description": "Used by: create, update. Default \"Untitled drop\"."
-        },
-        "script": {
-          "type": "string",
-          "description": "Used by: create, update. Up to 2000 chars (~2 min). Inline tags like [warm], [chuckles] work."
         },
         "id": {
           "type": "string",
@@ -2574,7 +2570,7 @@
   {
     "name": "voicemail_drops_drop",
     "title": "Drop a voicemail",
-    "description": "Play a drop onto someone's voicemail via a real Twilio call (hangs up if a person answers), billed at Twilio voice rates on the user's account. Any country (with its code). Give contactId or toPhone. Confirm with the user first.",
+    "description": "Play one of the user's own pre-recorded clips onto someone's voicemail via a real Twilio call (hangs up if a person answers). The clip is the user's own recording: no AI voice speaks on the call, and the call is not recorded. Billed at Twilio voice rates on the user's account. Any country (with its code). Give contactId or toPhone. Confirm with the user first.",
     "inputSchema": {
       "type": "object",
       "properties": {

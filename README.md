@@ -126,6 +126,24 @@ Every older tool name (for example `contacts_create`, `invoices_send`, `time_tim
 
 Call `tools/list` against the endpoint for the full schema. Each tool carries MCP annotations (read-only, destructive, reaches outside the account), so a client can ask before anything that deletes or sends. Arguments are checked against the schema before anything runs.
 
+## What the tools can do, in plain words
+
+These tools act on a real account, so here is everything they can do beyond reading and filing.
+
+**Send to other people.** Texts (`sms_send`, `missed_call_text`), emails (`email_send`), email and text campaigns (`campaigns_manage`), invoices, quotes and credit notes by email (`invoices_manage`, `quotes_manage`), payment receipts (`invoice_payments_manage`), documents to sign and their reminders (`documents_manage`), meeting invitations (`meetings_book`), a pre-recorded voicemail (`voicemail_drops_drop`), and whatever a workflow or outgoing webhook the user set up sends (`workflows_run_now`, `workflows_manage`, `outbound_webhooks_manage`). Each of these is marked as reaching outside the account, so a client can ask the user before it runs.
+
+**Publish.** A booking page for a meeting type (`meeting_types_manage`), a lead form (`forms_manage`), and a link that lets anyone who has it view and pay an invoice or accept a quote (`public_link` on `invoices_manage` and `quotes_manage`; the same action revokes it).
+
+**Delete.** Contacts, companies, deals, tasks, notes, addresses, tags, templates, custom fields, saved views, deal stages, meeting types, forms, workflows, webhooks, voicemail drops, saved invoice items, billing profiles, time entries, text threads, scheduled texts and emails, and draft emails. Deleted contacts, companies and deals sit in Recently deleted for 30 days and can be restored; treat every other deletion as permanent. Every deleting tool is marked destructive. An issued invoice or quote can be voided.
+
+**Spend money.** No tool charges a card, refunds one or moves money. Sending texts and dropping a voicemail use the user's own Twilio account, and campaign email uses their own Resend account, at those providers' rates. `invoice_payments_manage` only writes down a payment the user took elsewhere.
+
+**Change access.** No tool creates a sign-in, invites or removes a teammate, changes a role, or creates an API key. A tool can create or rotate the secret address of an incoming webhook (`inbound_webhooks_manage`), and create or revoke the public invoice and quote links above. On a team, each person connects with their own login and the tools see only what that person's role allows.
+
+**Phone calls and AI voices.** No tool lets an AI speak to anyone on a call, and no tool places a live call. `voicemail_drops_drop` plays a clip the user recorded or uploaded themselves, in their own voice, onto a voicemail box; it hangs up if a person answers.
+
+**Recording.** No tool records, watches or listens to anyone. `calls_list` reads the call history, including voicemails callers chose to leave and their transcripts. Recording two-way calls is a switch in the Groundbase app that is off by default and that no tool can turn on; when the user turns it on, telling the other person is their responsibility, as the help centre says.
+
 ## Security
 
 - Every tool call is scoped to the authenticated account. There is no cross-account access.
